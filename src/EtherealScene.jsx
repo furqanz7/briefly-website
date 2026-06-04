@@ -127,17 +127,8 @@ function LogoSignal() {
         <meshBasicMaterial
           map={texture}
           transparent
-        opacity={0.94}
+          opacity={0.94}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
-        />
-      </mesh>
-      <mesh scale={[1.42, 1.42, 1.42]} rotation={[0, 0, Math.PI / 4]}>
-        <torusGeometry args={[0.52, 0.006, 8, 96]} />
-        <meshBasicMaterial
-          color="#8757ff"
-          transparent
-          opacity={0.48}
           blending={THREE.AdditiveBlending}
         />
       </mesh>
