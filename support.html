@@ -6,115 +6,25 @@
     <title>Briefly Support</title>
     <meta
       name="description"
-      content="Support information for Briefly, the AI summary app for iPhone."
+      content="Support for Briefly accounts, app access, saved content, reading goals, and App Store billing."
     >
     <meta name="theme-color" content="#050508">
     <meta property="og:title" content="Briefly Support">
     <meta
       property="og:description"
-      content="Help with Briefly accounts, password reset, app access, and App Store billing."
+      content="Help with Briefly accounts, saved content, app access, reading goals, and App Store billing."
     >
     <meta property="og:type" content="website">
     <meta property="og:image" content="/assets/briefly-logo.png">
     <link rel="icon" href="/assets/briefly-logo.png">
-    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <div class="site-shell support-shell">
-      <div class="orb orb-violet"></div>
-      <div class="orb orb-blue"></div>
-
-      <header class="nav" aria-label="Primary">
-        <a class="brand" href="/" aria-label="Briefly home">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="/assets/briefly-logo.png" alt="">
-          </span>
-          <span>Briefly</span>
-        </a>
-        <nav class="nav-links" aria-label="Site">
-          <a href="/">Home</a>
-          <a class="nav-download" href="https://apps.apple.com/us/app/briefly/id6768728439">
-            Download
-          </a>
-        </nav>
-      </header>
-
-      <main class="support-main">
-        <section class="support-hero">
-          <p class="eyebrow">Support</p>
-          <h1>Briefly support</h1>
-          <p>
-            Help for account access, app setup, password reset, billing, and
-            common issues in the Briefly iPhone app.
-          </p>
-        </section>
-
-        <section class="support-grid" aria-label="Support topics">
-          <article class="support-card">
-            <span class="feature-icon">01</span>
-            <h2>Getting started</h2>
-            <p>
-              Download Briefly from the App Store, sign in with email or Apple,
-            then open the app to explore concise summaries across news, sports,
-            jobs, and books.
-            </p>
-          </article>
-
-          <article class="support-card">
-            <span class="feature-icon violet">02</span>
-            <h2>Account access</h2>
-            <p>
-              If you cannot sign in, confirm the email address is correct and
-              use Forgot password from the login screen to request a reset link.
-            </p>
-          </article>
-
-          <article class="support-card">
-            <span class="feature-icon blue">03</span>
-            <h2>App issues</h2>
-            <p>
-              If stories do not load, check your connection, force quit and
-              reopen Briefly, then install the latest App Store update.
-            </p>
-          </article>
-
-          <article class="support-card">
-            <span class="feature-icon">04</span>
-            <h2>Billing</h2>
-            <p>
-              App Store purchases, subscriptions, refunds, and payment methods
-              are managed through your Apple ID purchase settings.
-            </p>
-          </article>
-        </section>
-
-        <section class="support-panel">
-          <div>
-            <p class="eyebrow">Need more help?</p>
-            <h2>Use the App Store listing for developer support.</h2>
-            <p>
-              For app-specific questions, open Briefly in the App Store and use
-              the developer support options available on the listing.
-            </p>
-          </div>
-          <a class="app-store-button compact" href="https://apps.apple.com/us/app/briefly/id6768728439">
-            <span class="apple-glyph" aria-hidden="true">Apple</span>
-            <span>
-              <small>Open on the</small>
-              App Store
-            </span>
-          </a>
-        </section>
+    <div class="route-veil" aria-hidden="true"></div>
+    <div data-barba="wrapper">
+      <main data-barba="container" data-barba-namespace="support">
+        <div id="root"></div>
       </main>
-
-      <footer class="footer">
-        <span>Briefly</span>
-        <span>
-          <a href="/">Home</a>
-          <span aria-hidden="true"> · </span>
-          AI summaries for clearer daily context.
-        </span>
-      </footer>
     </div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

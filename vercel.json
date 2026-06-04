@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/support",
+      "destination": "/support.html"
+    }
+  ],
   "headers": [
     {
       "source": "/app-ads.txt",

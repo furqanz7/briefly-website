@@ -1,10 +1,11 @@
 # Briefly Website
 
-Static landing page for Briefly.
+Animated Vite/React landing page for Briefly.
 
 ## Deploy to Vercel
 
-Deploy the `website` folder as the Vercel project root.
+Deploy the `website` folder as the Vercel project root. Vite builds the site
+from `index.html`, `support.html`, `src/`, and `public/`.
 
 The AdMob file must be available at:
 
@@ -12,7 +13,7 @@ The AdMob file must be available at:
 https://briefly-dun.vercel.app/app-ads.txt
 ```
 
-Expected contents:
+The AdMob source file lives at `public/app-ads.txt`. Expected contents:
 
 ```text
 google.com, pub-3452539673821547, DIRECT, f08c47fec0942fa0
