@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
-  Download,
   ExternalLink,
   LifeBuoy,
   Mail,
@@ -23,22 +22,18 @@ import {
 
 const ease = [0.16, 1, 0.3, 1];
 
-function AppleGlyph() {
-  return <span className="apple-glyph" aria-hidden="true" />;
-}
-
 function AppStoreButton({ compact = false }) {
   return (
     <a
-      className={`app-store-link ${compact ? "compact" : ""}`}
+      className={`primary-cta ${compact ? "compact" : ""}`}
       href={appStoreUrl}
       data-no-barba
     >
-      <AppleGlyph />
       <span>
-        <small>Download on the</small>
-        App Store
+        <small>iPhone app</small>
+        Get Briefly
       </span>
+      <ArrowRight size={18} />
     </a>
   );
 }
@@ -63,7 +58,7 @@ function SiteNav({ page = "home" }) {
           <a href="/">Home</a>
         )}
         <a className="nav-download" href={appStoreUrl} data-no-barba>
-          Download
+          Get app
         </a>
       </nav>
     </header>
