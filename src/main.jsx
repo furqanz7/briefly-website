@@ -1,6 +1,7 @@
 import barba from "@barba/core";
 import anime from "animejs";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
@@ -39,6 +40,7 @@ function mount(container) {
     <React.StrictMode>
       <App page={page} />
       <Analytics />
+      <SpeedInsights />
     </React.StrictMode>
   );
   window.requestAnimationFrame(() => runEntrance(container));
