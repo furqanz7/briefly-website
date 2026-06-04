@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { track } from "@vercel/analytics/react";
 import {
   ArrowRight,
   BookOpen,
@@ -12,6 +13,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   appStoreUrl,
   featureFlow,
+  legalPages,
   navItems,
   productLoop,
   productModes,
@@ -24,6 +26,10 @@ import {
 const ease = [0.16, 1, 0.3, 1];
 const EtherealScene = lazy(() => import("./EtherealScene.jsx"));
 
+function trackAppCta(location) {
+  track("Get Briefly Clicked", { location });
+}
+
 function SceneFallback() {
   return <div className="scene-fallback" />;
 }
@@ -32,13 +38,19 @@ function DeferredScene() {
   const [canLoad, setCanLoad] = useState(false);
 
   useEffect(() => {
+    const shouldUseFallback = window.matchMedia(
+      "(max-width: 820px), (prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (shouldUseFallback) return;
+
     const schedule =
       window.requestIdleCallback ||
       ((callback) => window.setTimeout(callback, 360));
     const cancel =
       window.cancelIdleCallback ||
       ((id) => window.clearTimeout(id));
-    const id = schedule(() => setCanLoad(true), { timeout: 1200 });
+    const id = schedule(() => setCanLoad(true), { timeout: 2400 });
 
     return () => cancel(id);
   }, []);
@@ -52,12 +64,13 @@ function DeferredScene() {
   );
 }
 
-function AppStoreButton({ compact = false }) {
+function AppStoreButton({ compact = false, location = "site" }) {
   return (
     <a
       className={`primary-cta ${compact ? "compact" : ""}`}
       href={appStoreUrl}
       data-no-barba
+      onClick={() => trackAppCta(location)}
     >
       <span>
         <small>iPhone app</small>
@@ -73,7 +86,7 @@ function SiteNav({ page = "home" }) {
     <header className="site-nav" aria-label="Primary">
       <a className="brand-lockup" href="/" aria-label="Briefly home">
         <span className="brand-mark" aria-hidden="true">
-          <img src="/assets/briefly-logo.png" width="30" height="30" alt="" />
+          <img src="/assets/briefly-logo-mark.png" width="30" height="30" alt="" />
         </span>
         <span>Briefly</span>
       </a>
@@ -87,7 +100,12 @@ function SiteNav({ page = "home" }) {
         ) : (
           <a href="/">Home</a>
         )}
-        <a className="nav-download" href={appStoreUrl} data-no-barba>
+        <a
+          className="nav-download"
+          href={appStoreUrl}
+          data-no-barba
+          onClick={() => trackAppCta(`nav_${page}`)}
+        >
           Get app
         </a>
       </nav>
@@ -123,7 +141,7 @@ function ProductPhone({ activeMode }) {
     >
       <div className="phone-glass" />
       <div className="phone-topbar">
-        <img src="/assets/briefly-logo.png" width="42" height="42" alt="" />
+        <img src="/assets/briefly-logo-mark.png" width="42" height="42" alt="" />
         <span>Briefly</span>
         <Sparkles size={18} />
       </div>
@@ -239,7 +257,7 @@ function Hero() {
             knowledge in one cinematic iPhone app.
           </p>
           <div className="hero-actions">
-            <AppStoreButton />
+            <AppStoreButton location="hero" />
             <a className="ghost-action" href="#experience">
               Explore the app
               <ArrowRight size={18} />
@@ -469,7 +487,7 @@ function DownloadSection() {
     <section className="download-section section-wrap">
       <Reveal className="download-band">
         <img
-          src="/assets/briefly-logo.png"
+          src="/assets/briefly-logo-mark.png"
           width="86"
           height="86"
           alt=""
@@ -482,7 +500,7 @@ function DownloadSection() {
             matters.
           </p>
         </div>
-        <AppStoreButton compact />
+        <AppStoreButton compact location="download_band" />
       </Reveal>
     </section>
   );
@@ -493,14 +511,22 @@ function Footer() {
     <footer className="site-footer section-wrap">
       <a className="brand-lockup small" href="/">
         <span className="brand-mark" aria-hidden="true">
-          <img src="/assets/briefly-logo.png" width="30" height="30" alt="" />
+          <img src="/assets/briefly-logo-mark.png" width="30" height="30" alt="" />
         </span>
         <span>Briefly</span>
       </a>
       <div>
         <a href="/support">Support</a>
         <span aria-hidden="true">/</span>
-        <a href={appStoreUrl} data-no-barba>
+        <a href="/privacy">Privacy</a>
+        <span aria-hidden="true">/</span>
+        <a href="/terms">Terms</a>
+        <span aria-hidden="true">/</span>
+        <a
+          href={appStoreUrl}
+          data-no-barba
+          onClick={() => trackAppCta("footer")}
+        >
           iPhone app
         </a>
       </div>
@@ -539,7 +565,12 @@ function SupportPage() {
             App Store billing for Briefly.
           </p>
           <div className="support-actions">
-            <a className="ghost-action solid" href={appStoreUrl} data-no-barba>
+            <a
+              className="ghost-action solid"
+              href={appStoreUrl}
+              data-no-barba
+              onClick={() => trackAppCta("support_hero")}
+            >
               Get Briefly
               <ExternalLink size={18} />
             </a>
@@ -579,7 +610,12 @@ function SupportPage() {
               request stays connected to the live app.
             </p>
           </div>
-          <a className="ghost-action solid" href={appStoreUrl} data-no-barba>
+          <a
+            className="ghost-action solid"
+            href={appStoreUrl}
+            data-no-barba
+            onClick={() => trackAppCta("support_contact")}
+          >
             <Mail size={18} />
             App Store support
           </a>
@@ -590,6 +626,67 @@ function SupportPage() {
   );
 }
 
+function LegalPage({ kind }) {
+  const page = legalPages[kind] || legalPages.privacy;
+
+  return (
+    <div className="site-page support-page legal-page">
+      <div className="support-scene" aria-hidden="true">
+        <DeferredScene />
+      </div>
+      <SiteNav page={kind} />
+      <section className="support-hero legal-hero section-wrap">
+        <Reveal>
+          <span className="legal-eyebrow">{page.eyebrow}</span>
+          <h1>{page.title}</h1>
+          <p>{page.intro}</p>
+          <div className="support-actions">
+            <a className="ghost-action solid" href="/support">
+              Contact support
+              <ArrowRight size={18} />
+            </a>
+            <a className="ghost-action" href="/">
+              Back home
+              <ArrowRight size={18} />
+            </a>
+          </div>
+        </Reveal>
+      </section>
+      <section className="legal-layout section-wrap">
+        <Reveal as="aside" className="legal-rail">
+          <span>Briefly</span>
+          <strong>{page.title}</strong>
+          <p>
+            Clear public policy language for the app, website, account sync,
+            saved content, and reading progress.
+          </p>
+        </Reveal>
+        <div className="legal-document">
+          {page.sections.map((section, index) => (
+            <Reveal
+              key={section.title}
+              as="article"
+              className="legal-section"
+              delay={index * 0.03}
+            >
+              <span>0{index + 1}</span>
+              <h2>{section.title}</h2>
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App({ page }) {
-  return page === "support" ? <SupportPage /> : <HomePage />;
+  if (page === "support") return <SupportPage />;
+  if (page === "privacy" || page === "terms") {
+    return <LegalPage kind={page} />;
+  }
+  return <HomePage />;
 }

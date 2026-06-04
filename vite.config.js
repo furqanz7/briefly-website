@@ -9,7 +9,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        support: resolve(__dirname, "support.html")
+        support: resolve(__dirname, "support.html"),
+        privacy: resolve(__dirname, "privacy.html"),
+        terms: resolve(__dirname, "terms.html")
       },
       output: {
         hoistTransitiveImports: false,

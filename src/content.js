@@ -175,6 +175,107 @@ export const supportTopics = [
   }
 ];
 
+export const legalPages = {
+  privacy: {
+    title: "Privacy",
+    eyebrow: "Last updated June 4, 2026",
+    intro:
+      "Briefly is designed to keep the things you save and track connected to your account while keeping the public experience calm and transparent.",
+    sections: [
+      {
+        title: "Information you provide",
+        body: [
+          "When you create or use an account, Briefly may receive account identifiers such as your email address, Apple sign-in details, and the preferences you choose in the app.",
+          "Content you intentionally save or apply to, including saved articles, saved jobs, applied roles, saved books, and reading goals, is stored so it can restore when you sign in again."
+        ]
+      },
+      {
+        title: "Usage and reading activity",
+        body: [
+          "Briefly may record product activity such as app screens opened, reading sessions, saved items, search preferences, and goal progress so the app can work across sessions and devices.",
+          "Reading time is counted while the reader or provider preview is open and stops when you leave that reading surface."
+        ]
+      },
+      {
+        title: "Website analytics",
+        body: [
+          "The Briefly website uses privacy-friendly Vercel Web Analytics to understand page visits, traffic sources, and whether people tap key links like Get Briefly.",
+          "This website analytics setup does not use advertising cookies."
+        ]
+      },
+      {
+        title: "Service providers",
+        body: [
+          "Briefly may use trusted providers for hosting, analytics, authentication, app distribution, payments, and content delivery. These providers process information only as needed to operate the app and website.",
+          "App Store purchases, refunds, subscriptions, and billing details are handled by Apple under Apple ID settings."
+        ]
+      },
+      {
+        title: "Your choices",
+        body: [
+          "You can stop using Briefly, sign out, remove saved items inside the app where available, or contact support through the App Store listing.",
+          "Some information may be retained where needed for security, troubleshooting, legal compliance, or legitimate app operations."
+        ]
+      },
+      {
+        title: "Changes",
+        body: [
+          "If Briefly changes how it handles information, this page will be updated with a new date and clearer language where the change matters."
+        ]
+      }
+    ]
+  },
+  terms: {
+    title: "Terms",
+    eyebrow: "Last updated June 4, 2026",
+    intro:
+      "These terms describe the basic rules for using Briefly, including the app, website, support pages, summaries, saved content, jobs, books, and related features.",
+    sections: [
+      {
+        title: "Using Briefly",
+        body: [
+          "Briefly is provided for personal use. You agree not to misuse the app, interfere with the service, scrape it at scale, attempt to access accounts you do not own, or use Briefly in a way that violates applicable law.",
+          "You are responsible for keeping your sign-in method secure and for the activity that happens through your account."
+        ]
+      },
+      {
+        title: "Summaries and content",
+        body: [
+          "Briefly uses AI and third-party sources to summarize and organize information. Summaries may be incomplete or incorrect, so important decisions should be checked against the original source.",
+          "News, sports, jobs, books, and external links may come from third-party providers. Briefly does not control every third-party source, listing, update, or website."
+        ]
+      },
+      {
+        title: "Jobs, books, and actions",
+        body: [
+          "Job matches, saved roles, applied roles, book previews, and reading goals are product features, not guarantees of employment, availability, accuracy, or outcome.",
+          "If you open a third-party provider or source, that provider's own terms and policies may apply."
+        ]
+      },
+      {
+        title: "Purchases and app access",
+        body: [
+          "App Store downloads, purchases, subscriptions, refunds, and billing are handled by Apple. Briefly cannot directly change Apple ID billing records.",
+          "Features may change, pause, or improve over time as the app, sources, providers, and platform requirements evolve."
+        ]
+      },
+      {
+        title: "Availability and liability",
+        body: [
+          "Briefly is provided as available. The app and website may occasionally be interrupted, delayed, or inaccurate.",
+          "To the maximum extent allowed by law, Briefly is not responsible for indirect, incidental, or consequential losses from using or being unable to use the service."
+        ]
+      },
+      {
+        title: "Contact",
+        body: [
+          "For support, use the developer support option on the App Store listing so your request stays connected to the live app."
+        ]
+      }
+    ]
+  }
+};
+
 export const navItems = [
   { label: "Experience", href: "/#experience" },
   { label: "Sync", href: "/#sync" },

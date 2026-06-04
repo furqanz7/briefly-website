@@ -1,5 +1,6 @@
 import barba from "@barba/core";
 import anime from "animejs";
+import { Analytics } from "@vercel/analytics/react";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
@@ -7,6 +8,11 @@ import "./styles.css";
 
 const roots = new WeakMap();
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const analyticsMode =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "development"
+    : "production";
 
 function runEntrance(container) {
   if (reduceMotion) return;
@@ -37,6 +43,7 @@ function mount(container) {
   root.render(
     <React.StrictMode>
       <App page={page} />
+      {analyticsMode === "production" ? <Analytics mode="production" /> : null}
     </React.StrictMode>
   );
   window.requestAnimationFrame(() => runEntrance(container));
