@@ -1,0 +1,17 @@
+{
+  "name": "Briefly",
+  "short_name": "Briefly",
+  "description": "AI summaries, live context, jobs, books, and saved knowledge in one iPhone app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050508",
+  "theme_color": "#050508",
+  "icons": [
+    {
+      "src": "/assets/briefly-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

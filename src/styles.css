@@ -253,6 +253,16 @@ p {
   height: 100%;
 }
 
+.scene-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 68% 30%, rgba(82, 139, 255, 0.18), transparent 340px),
+    radial-gradient(circle at 46% 52%, rgba(138, 80, 255, 0.22), transparent 420px),
+    linear-gradient(115deg, transparent 32%, rgba(96, 255, 210, 0.09), transparent 54%);
+  filter: blur(1px);
+}
+
 .scene-layer::after,
 .support-scene::after {
   position: absolute;
@@ -673,6 +683,18 @@ p {
   gap: 44px;
   align-items: start;
   padding: 52px 0 94px;
+}
+
+.loop-section,
+.experience-section,
+.flow-section,
+.sync-section,
+.reading-section,
+.download-section,
+.support-topic-grid,
+.support-contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
 }
 
 .loop-lead {

@@ -12,12 +12,37 @@ export default defineConfig({
         support: resolve(__dirname, "support.html")
       },
       output: {
-        manualChunks: {
-          react: ["react", "react-dom"],
-          scene: ["three", "@react-three/fiber"],
-          motion: ["framer-motion"],
-          transition: ["@barba/core", "animejs"],
-          icons: ["lucide-react"]
+        hoistTransitiveImports: false,
+        manualChunks(id) {
+          if (
+            id.includes("/node_modules/react/") ||
+            id.includes("/node_modules/react-dom/") ||
+            id.includes("/node_modules/scheduler/")
+          ) {
+            return "react";
+          }
+          if (
+            id.includes("/node_modules/three/") ||
+            id.includes("/node_modules/@react-three/fiber/") ||
+            id.includes("/node_modules/react-use-measure/") ||
+            id.includes("/node_modules/suspend-react/") ||
+            id.includes("/node_modules/its-fine/") ||
+            id.includes("/node_modules/zustand/")
+          ) {
+            return "scene";
+          }
+          if (id.includes("/node_modules/framer-motion/")) {
+            return "motion";
+          }
+          if (
+            id.includes("/node_modules/@barba/core/") ||
+            id.includes("/node_modules/animejs/")
+          ) {
+            return "transition";
+          }
+          if (id.includes("/node_modules/lucide-react/")) {
+            return "icons";
+          }
         }
       }
     }

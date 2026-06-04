@@ -8,8 +8,7 @@ import {
   Mail,
   Sparkles
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import EtherealScene from "./EtherealScene.jsx";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   appStoreUrl,
   featureFlow,
@@ -23,6 +22,35 @@ import {
 } from "./content.js";
 
 const ease = [0.16, 1, 0.3, 1];
+const EtherealScene = lazy(() => import("./EtherealScene.jsx"));
+
+function SceneFallback() {
+  return <div className="scene-fallback" />;
+}
+
+function DeferredScene() {
+  const [canLoad, setCanLoad] = useState(false);
+
+  useEffect(() => {
+    const schedule =
+      window.requestIdleCallback ||
+      ((callback) => window.setTimeout(callback, 360));
+    const cancel =
+      window.cancelIdleCallback ||
+      ((id) => window.clearTimeout(id));
+    const id = schedule(() => setCanLoad(true), { timeout: 1200 });
+
+    return () => cancel(id);
+  }, []);
+
+  if (!canLoad) return <SceneFallback />;
+
+  return (
+    <Suspense fallback={<SceneFallback />}>
+      <EtherealScene />
+    </Suspense>
+  );
+}
 
 function AppStoreButton({ compact = false }) {
   return (
@@ -45,7 +73,7 @@ function SiteNav({ page = "home" }) {
     <header className="site-nav" aria-label="Primary">
       <a className="brand-lockup" href="/" aria-label="Briefly home">
         <span className="brand-mark" aria-hidden="true">
-          <img src="/assets/briefly-logo.png" alt="" />
+          <img src="/assets/briefly-logo.png" width="30" height="30" alt="" />
         </span>
         <span>Briefly</span>
       </a>
@@ -95,7 +123,7 @@ function ProductPhone({ activeMode }) {
     >
       <div className="phone-glass" />
       <div className="phone-topbar">
-        <img src="/assets/briefly-logo.png" alt="" />
+        <img src="/assets/briefly-logo.png" width="42" height="42" alt="" />
         <span>Briefly</span>
         <Sparkles size={18} />
       </div>
@@ -188,7 +216,7 @@ function Hero() {
   return (
     <section className="hero-section">
       <div className="scene-layer" aria-hidden="true">
-        <EtherealScene />
+        <DeferredScene />
       </div>
       <div className="light-script" aria-hidden="true">
         <span />
@@ -440,7 +468,13 @@ function DownloadSection() {
   return (
     <section className="download-section section-wrap">
       <Reveal className="download-band">
-        <img src="/assets/briefly-logo.png" alt="" aria-hidden="true" />
+        <img
+          src="/assets/briefly-logo.png"
+          width="86"
+          height="86"
+          alt=""
+          aria-hidden="true"
+        />
         <div>
           <h2>Bring the whole day into focus.</h2>
           <p>
@@ -459,7 +493,7 @@ function Footer() {
     <footer className="site-footer section-wrap">
       <a className="brand-lockup small" href="/">
         <span className="brand-mark" aria-hidden="true">
-          <img src="/assets/briefly-logo.png" alt="" />
+          <img src="/assets/briefly-logo.png" width="30" height="30" alt="" />
         </span>
         <span>Briefly</span>
       </a>
@@ -494,7 +528,7 @@ function SupportPage() {
   return (
     <div className="site-page support-page">
       <div className="support-scene" aria-hidden="true">
-        <EtherealScene />
+        <DeferredScene />
       </div>
       <SiteNav page="support" />
       <section className="support-hero section-wrap">
