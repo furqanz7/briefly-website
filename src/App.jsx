@@ -14,9 +14,11 @@ import {
   appStoreUrl,
   featureFlow,
   navItems,
+  productLoop,
   productModes,
   supportTopics,
   syncItems,
+  trustNotes,
   worldPills
 } from "./content.js";
 
@@ -70,7 +72,7 @@ function Reveal({ children, className = "", delay = 0, as = "div" }) {
   return (
     <Component
       className={className}
-      initial={{ opacity: 0, y: 34, filter: "blur(14px)" }}
+      initial={{ opacity: 0, y: 34, filter: "blur(9px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.9, ease, delay }}
@@ -128,10 +130,19 @@ function ProductPhone({ activeMode }) {
           ))}
         </div>
       </motion.article>
-      <div className="phone-rail">
-        <span />
-        <span />
-        <span />
+      <div className="phone-preview-stack">
+        {activeMode.preview.map((item, index) => (
+          <motion.div
+            key={`${activeMode.key}-${item.label}`}
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, ease, delay: index * 0.06 }}
+          >
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+            <small>{item.detail}</small>
+          </motion.div>
+        ))}
       </div>
     </motion.div>
   );
@@ -222,6 +233,38 @@ function Hero() {
           <ProductPhone activeMode={active} />
           <ModeSwitcher active={active} setActive={setActive} />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ProductLoopSection() {
+  return (
+    <section className="loop-section section-wrap">
+      <Reveal className="loop-lead">
+        <h2>One calm place for the things you actually check.</h2>
+        <p>
+          Briefly is built around the daily loop: understand the day, ask for
+          context, act on opportunities, and return to what you saved.
+        </p>
+      </Reveal>
+      <div className="loop-grid">
+        {productLoop.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <Reveal
+              key={item.title}
+              as="article"
+              className="loop-item"
+              delay={index * 0.06}
+            >
+              <span className="loop-number">0{index + 1}</span>
+              <Icon size={22} />
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
@@ -353,6 +396,14 @@ function SyncSection() {
           );
         })}
       </Reveal>
+      <Reveal className="trust-ledger" delay={0.18}>
+        {trustNotes.map((note) => (
+          <article key={note.label}>
+            <span>{note.label}</span>
+            <p>{note.value}</p>
+          </article>
+        ))}
+      </Reveal>
     </section>
   );
 }
@@ -393,7 +444,7 @@ function DownloadSection() {
         <div>
           <h2>Bring the whole day into focus.</h2>
           <p>
-            Download Briefly on iPhone and build a calmer daily loop around what
+            Get Briefly on iPhone and build a calmer daily loop around what
             matters.
           </p>
         </div>
@@ -416,7 +467,7 @@ function Footer() {
         <a href="/support">Support</a>
         <span aria-hidden="true">/</span>
         <a href={appStoreUrl} data-no-barba>
-          App Store
+          iPhone app
         </a>
       </div>
     </footer>
@@ -428,6 +479,7 @@ function HomePage() {
     <div className="site-page home-page">
       <SiteNav page="home" />
       <Hero />
+      <ProductLoopSection />
       <ExperienceSection />
       <FeatureFlow />
       <SyncSection />
@@ -454,7 +506,7 @@ function SupportPage() {
           </p>
           <div className="support-actions">
             <a className="ghost-action solid" href={appStoreUrl} data-no-barba>
-              Open App Store
+              Get Briefly
               <ExternalLink size={18} />
             </a>
             <a className="ghost-action" href="/">
