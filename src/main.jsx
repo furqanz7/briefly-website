@@ -8,11 +8,6 @@ import "./styles.css";
 
 const roots = new WeakMap();
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const analyticsMode =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
-    ? "development"
-    : "production";
 
 function runEntrance(container) {
   if (reduceMotion) return;
@@ -43,7 +38,7 @@ function mount(container) {
   root.render(
     <React.StrictMode>
       <App page={page} />
-      {analyticsMode === "production" ? <Analytics mode="production" /> : null}
+      <Analytics />
     </React.StrictMode>
   );
   window.requestAnimationFrame(() => runEntrance(container));
